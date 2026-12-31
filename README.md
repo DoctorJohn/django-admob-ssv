@@ -38,7 +38,7 @@ from admob_ssv.views import AdmobSSVView
 
 
 urlpatterns = [
-    path('admob-ssv/', AdmobSSVView.as_view()),
+    path("admob-ssv/", AdmobSSVView.as_view()),
 ]
 ```
 
@@ -55,9 +55,9 @@ from admob_ssv.signals import valid_admob_ssv
 
 @receiver(valid_admob_ssv)
 def reward_user(sender, query, **kwargs):
-    ad_network = query.get('ad_network')
-    ad_unit = query.get('ad_unit')
-    custom_data = query.get('custom_data')
+    ad_network = query.get("ad_network")
+    ad_unit = query.get("ad_unit")
+    custom_data = query.get("custom_data")
     # ...
 ```
 
@@ -75,7 +75,7 @@ The code snippet below shows the default values used.
 from datetime import timedelta
 
 
-ADMOB_SSV_KEY_SERVER_URL = "https://www.gstatic.com/admob/reward/verifier-keys.json",
+ADMOB_SSV_KEYS_SERVER_URL = "https://www.gstatic.com/admob/reward/verifier-keys.json"
 
 ADMOB_SSV_KEYS_CACHE_TIMEOUT = timedelta(days=1)
 
@@ -98,9 +98,9 @@ from admob_ssv.views import AdmobSSVView
 class MyAdmobSSVView(AdmobSSVView):
     def handle_valid_ssv(self, request) -> None:
         query = request.GET.dict()
-        ad_network = query.get('ad_network')
-        ad_unit = query.get('ad_unit')
-        custom_data = query.get('custom_data')
+        ad_network = query.get("ad_network")
+        ad_unit = query.get("ad_unit")
+        custom_data = query.get("custom_data")
         # ...
 ```
 
@@ -112,7 +112,7 @@ from my_app.views import MyAdmobSSVView
 
 
 urlpatterns = [
-    path('admob-ssv/', MyAdmobSSVView.as_view()),
+    path("admob-ssv/", MyAdmobSSVView.as_view()),
 ]
 ```
 
@@ -146,7 +146,7 @@ from my_app.views import MyAdmobSSVView
 
 
 urlpatterns = [
-    path('admob-ssv/', MyAdmobSSVView.as_view()),
+    path("admob-ssv/", MyAdmobSSVView.as_view()),
 ]
 ```
 
